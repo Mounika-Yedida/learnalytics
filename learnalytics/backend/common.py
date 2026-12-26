@@ -17,7 +17,9 @@ def current_user():
     uid = session.get("uid")
     if not uid:
         return None
-    return one("SELECT id, name, email, roll_no, role FROM users WHERE id=%s AND active", uid)
+    # A password reset raises session_version, which signs out older sessions.
+    return one("SELECT id, name, email, roll_no, role FROM users WHERE id=%s AND active AND session_version=%s",
+               uid, session.get("ver", 0))
 
 
 def roles(*allowed):

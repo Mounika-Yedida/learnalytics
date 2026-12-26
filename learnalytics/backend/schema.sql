@@ -77,3 +77,13 @@ CREATE TABLE IF NOT EXISTS attempt_answers (
   selected_index INTEGER NOT NULL CHECK (selected_index BETWEEN 0 AND 3),
   PRIMARY KEY (attempt_id, question_id)
 );
+
+-- Added for profiles and sign-in. Safe to run repeatedly; existing data is kept.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS college TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS branch TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS graduation_year INTEGER;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS photo TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS photo_type TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;

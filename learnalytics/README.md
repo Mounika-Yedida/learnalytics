@@ -109,9 +109,9 @@ TEST_DATABASE_URL="postgresql://.../learnalytics_test" pytest
 
 ## Known limitations
 
-- No self-registration or password reset; the admin manages accounts.
+- Self sign-up creates student accounts only and does not verify the email address; the admin enrols students. See `SETUP_GUIDE.md` for Google sign-in, password reset and search indexing.
 - Login and AI rate limits are held in memory and reset on restart.
-- Changing a password does not end existing sessions.
+- A password reset ends existing sessions; a password changed by the admin does not.
 - Lists are not paginated.
 - Uploaded files are stored in the database (3 MB limit). Scanned PDFs yield no text.
 - Free hosting sleeps when idle, so the first request can be slow. Free AI quota is limited.

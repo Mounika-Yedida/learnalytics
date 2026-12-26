@@ -11,6 +11,13 @@ bp = Blueprint("admin", __name__, url_prefix="/api")
 failed_logins = {}
 
 
+def start_session(user):
+    session.clear()
+    session.permanent = True
+    session["uid"] = user["id"]
+    session["ver"] = user["session_version"]
+
+
 @bp.post("/login")
 def login():
     data = body()
@@ -24,9 +31,7 @@ def login():
         failed_logins[email] = recent + [time.time()]
         raise ApiError("Wrong email or password.", 401)
     failed_logins.pop(email, None)
-    session.clear()
-    session.permanent = True
-    session["uid"] = user["id"]
+    start_session(user)
     return jsonify({k: user[k] for k in ("id", "name", "email", "role")})
 
 

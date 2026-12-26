@@ -211,8 +211,11 @@ def generate_questions(user, course_id):
     if len(recent) >= 30:
         raise ApiError("AI limit reached (30 requests per hour).", 429)
     ai_calls[user["id"]] = recent + [time.time()]
+    existing = [r["body"] for r in many(
+        "SELECT body FROM questions WHERE course_id=%s ORDER BY (lower(topic)=lower(%s)) DESC, id DESC",
+        course_id, topic)]
     questions = ai.generate(course["title"], topic, difficulty, count,
-                            material["content"] if material else "")
+                            material["content"] if material else "", existing)
     for q in questions:
         run("INSERT INTO questions (course_id, topic, difficulty, body, options, correct_index, explanation, source) "
             "VALUES (%s,%s,%s,%s,%s,%s,%s,'ai')",

@@ -2,6 +2,7 @@ services:
   - type: web
     name: learnalytics
     runtime: python
+    rootDir: learnalytics
     plan: free
     region: singapore
     buildCommand: pip install -r requirements.txt
@@ -16,4 +17,18 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: GEMINI_API_KEY
+        sync: false
+      - key: SEED_PASSWORD
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: GOOGLE_SITE_VERIFICATION
         sync: false

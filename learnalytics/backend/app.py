@@ -14,8 +14,9 @@ import psycopg
 from flask import Flask, g, jsonify, request, send_from_directory
 from flask.json.provider import DefaultJSONProvider
 from werkzeug.exceptions import HTTPException
+from werkzeug.middleware.proxy_fix import ProxyFix
 
-from . import routes_admin, routes_content, routes_learning
+from . import routes_account, routes_admin, routes_content, routes_learning, site
 from .common import ApiError
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
@@ -46,7 +47,10 @@ def create_app():
         PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
         MAX_CONTENT_LENGTH=4 * 1024 * 1024,
     )
-    for module in (routes_admin, routes_content, routes_learning):
+    if production:
+        # Render and similar hosts put one proxy in front of the app.
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+    for module in (routes_account, routes_admin, routes_content, routes_learning, site):
         app.register_blueprint(module.bp)
 
     @app.before_request
@@ -94,6 +98,8 @@ def create_app():
     @app.get("/")
     @app.get("/<path:name>")
     def frontend(name="index.html"):
+        if name == "index.html":
+            return site.home(STATIC)
         if name.startswith("api/"):
             return jsonify(error="Not found."), 404
         return send_from_directory(STATIC, name)

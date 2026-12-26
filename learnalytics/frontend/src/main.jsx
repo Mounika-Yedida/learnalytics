@@ -1,37 +1,17 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { api, useLoad, useAction, query, Status, Field } from './lib.jsx'
+import { api, useLoad, query, Status } from './lib.jsx'
 import { AdminHome, Users, ManageCourses } from './admin.jsx'
 import { InstructorHome, InstructorCourse, Reports } from './instructor.jsx'
 import { StudentHome, StudentCourse, Attempt } from './student.jsx'
+import { Login } from './auth.jsx'
+import { Profile } from './profile.jsx'
 import './styles.css'
 
 const NAV = {
-  admin: [['', 'Overview'], ['users', 'Users'], ['courses', 'Courses']],
-  instructor: [['', 'Dashboard'], ['courses', 'Courses'], ['reports', 'Reports']],
-  student: [['', 'Dashboard'], ['courses', 'Courses']],
-}
-
-function Login({ done }) {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const { busy, act, notice } = useAction()
-  const submit = e => {
-    e.preventDefault()
-    act(async () => done(await api('/login', 'POST', { email, password })))
-  }
-  return (
-    <main className="login">
-      <form className="card form" onSubmit={submit}>
-        <h1>LearnAlytics</h1>
-        <p className="muted">Student learning and performance analytics</p>
-        <Field label="Email"><input type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} /></Field>
-        <Field label="Password"><input type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} /></Field>
-        <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-        {notice}
-      </form>
-    </main>
-  )
+  admin: [['', 'Overview'], ['users', 'Users'], ['courses', 'Courses'], ['profile', 'Profile']],
+  instructor: [['', 'Dashboard'], ['courses', 'Courses'], ['reports', 'Reports'], ['profile', 'Profile']],
+  student: [['', 'Dashboard'], ['courses', 'Courses'], ['profile', 'Profile']],
 }
 
 function CourseList() {
@@ -77,7 +57,7 @@ function App() {
     return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('signed-out', onOut) }
   }, [])
   if (user === undefined) return <p className="login muted">Loading…</p>
-  if (!user) return <Login done={u => { window.location.hash = ''; setUser(u) }} />
+  if (!user || route.startsWith('#/reset/')) return <Login route={route} done={u => { window.location.hash = ''; setUser(u) }} />
   const parts = route.replace(/^#\/?/, '').split('/')
   const logout = async () => { await api('/logout', 'POST'); window.location.hash = ''; setUser(null) }
   return (
@@ -89,7 +69,7 @@ function App() {
         </nav>
         <div className="who"><span>{user.name} ({user.role})</span><button className="secondary" onClick={logout}>Sign out</button></div>
       </header>
-      <main key={user.id}>{page(user.role, parts)}</main>
+      <main key={user.id}>{parts[0] === 'profile' ? <Profile onSaved={name => setUser(u => ({ ...u, name }))} /> : page(user.role, parts)}</main>
     </>
   )
 }

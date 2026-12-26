@@ -177,10 +177,17 @@ function Generator({ course, done }) {
   const materials = useLoad(`/courses/${course}/materials`)
   const [form, setForm] = useState({ topic: '', difficulty: 'medium', count: 5, material_id: '' })
   const { busy, act, notice } = useAction()
+  const [result, setResult] = useState('')
   const set = k => e => setForm({ ...form, [k]: e.target.value })
   const submit = async e => {
     e.preventDefault()
-    if (await act(() => api(`/courses/${course}/generate`, 'POST', form), 'Draft questions created below. Review and approve each one.')) done()
+    setResult('')
+    let created = 0
+    const ok = await act(async () => { created = (await api(`/courses/${course}/generate`, 'POST', form)).created })
+    if (ok) {
+      setResult(`${created} of ${form.count} draft questions created below. Review and approve each one.`)
+      done()
+    }
   }
   return (
     <form className="card form" onSubmit={submit}>
@@ -198,6 +205,7 @@ function Generator({ course, done }) {
       <Field label="Number of questions (1–10)"><input type="number" min="1" max="10" required value={form.count} onChange={set('count')} /></Field>
       <button disabled={busy}>{busy ? 'Generating…' : 'Generate'}</button>
       {notice}
+      {result && <p className="success" role="status">{result}</p>}
     </form>
   )
 }
