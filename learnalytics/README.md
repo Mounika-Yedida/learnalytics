@@ -5,7 +5,7 @@
 | Item | Link |
 |---|---|
 | Deployed application | `https://learnalytics-jtyf.onrender.com` |
-| Demonstration video | `<ADD URL>` |
+| Demonstration video | `https://youtu.be/ob9TF8tggB4` |
 | GitHub repository | `https://github.com/Mounika-Yedida/learnalytics` |
 
 ## Test logins (password `Demo@1234`, fictional data)
