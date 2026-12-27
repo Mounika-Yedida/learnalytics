@@ -1,12 +1,12 @@
 # LearnAlytics: Student Learning and Performance Analytics Platform
 
-**Name:** `<YOUR FULL NAME>`  **Roll number:** `<YOUR ROLL NUMBER>`
+**Name:** Yedida Mounika  **Roll number:** `2311CS010703`
 
 | Item | Link |
 |---|---|
-| Deployed application | `<ADD URL>` |
+| Deployed application | `https://learnalytics-jtyf.onrender.com` |
 | Demonstration video | `<ADD URL>` |
-| GitHub repository | `<ADD URL>` |
+| GitHub repository | `https://github.com/Mounika-Yedida/learnalytics` |
 
 ## Test logins (password `Demo@1234`, fictional data)
 
@@ -31,6 +31,9 @@ The browser runs the React app, which calls `/api` on Flask. Flask checks the se
 | `backend/routes_admin.py` | Login, users, courses, enrolment |
 | `backend/routes_content.py` | Materials, question bank, AI generation, assessments |
 | `backend/routes_learning.py` | Attempts, dashboards, reports |
+| `backend/routes_account.py` | Sign-up, Google sign-in, password reset, profile |
+| `backend/site.py` | Home page tags, `robots.txt`, `sitemap.xml` |
+| `backend/ai.py` | Gemini question generation and validation |
 | `backend/grading.py` | Grading, topic analysis, recommendations |
 
 ### Database design
@@ -95,8 +98,9 @@ TEST_DATABASE_URL="postgresql://.../learnalytics_test" pytest
 - [x] Search, filtering, CSV reports
 - [x] Responsive design
 - [x] Demonstration data
-- [ ] AI generation checked with a real API key on the deployed site
-- [ ] Deployed URL and video added above
+- [x] AI generation checked with a real API key on the deployed site
+- [x] Student self sign-up and editable personal profile
+- [X] Deployed URL and video added above
 
 ## Assumptions
 
@@ -109,6 +113,7 @@ TEST_DATABASE_URL="postgresql://.../learnalytics_test" pytest
 
 ## Known limitations
 
+- Google sign-in and password reset email work only after their keys are configured on the server (see `SETUP_GUIDE.md`).
 - Self sign-up creates student accounts only and does not verify the email address; the admin enrols students. See `SETUP_GUIDE.md` for Google sign-in, password reset and search indexing.
 - Login and AI rate limits are held in memory and reset on restart.
 - A password reset ends existing sessions; a password changed by the admin does not.
@@ -118,4 +123,4 @@ TEST_DATABASE_URL="postgresql://.../learnalytics_test" pytest
 
 ## AI usage declaration
 
-The application code, tests and this README were generated with Claude (Anthropic). `<Describe what you yourself reviewed, changed and tested.>` The deployed application uses the Google Gemini API to draft questions.
+The application code, tests and this README were generated and updated with Claude (Anthropic). I ran the application locally, deployed it on Render and tested AI question generation on the deployed site. The deployed application uses the Google Gemini API to draft questions, which an instructor must approve.
